@@ -7,7 +7,7 @@ def render_index_page():
     return render_template('index.html')
 
 @app.route("/emotionDetector")
-def render_response():
+def emotion_detection():
     text = request.args.get("textToAnalyze")
     output = emotion_detector(text)
     return str(output)
