@@ -8,15 +8,8 @@ def emotion_detector(text_to_analyze: str):
     }
     payload = {"raw_document": {"text": text_to_analyze}}
     res = requests.post(url, json=payload, headers=headers, timeout=10)
-    if res.status_code == 400:
-        return {
-            "anger": None, 
-            "disgust": None, 
-            "fear": None, 
-            "joy": None, 
-            "sadness": None, 
-            "dominant_emotion": None
-        }
+    if res.status_code != 200:
+        return { "status": res.status_code }
     parsedRes = json.loads(res.text)
     output = parsedRes["emotionPredictions"][0]["emotion"]
     highest_score = 0
@@ -26,4 +19,4 @@ def emotion_detector(text_to_analyze: str):
             highest_score = value
             dominant_emotion = key
     output['dominant_emotion'] = dominant_emotion
-    return output
+    return { "output": output, "status": res.status_code }
